@@ -34,7 +34,7 @@ GT 的类别 = 0（飞机）
 在实际实现时，水平框的重叠度用的是 **CIoU**（Complete IoU），而不是最朴素的 IoU。这是因为最朴素的 IoU 有个毛病——两个框只要不挨着，IoU 就精确等于 `0`，于是"差一点就重叠"和"隔着十万八千里"完全没法区分，完美重叠和“大包小”这种假重叠也不好区分，看图：
 
 <p align="center">
-  <img src="https://p0-xtjj-private.juejin.cn/tos-cn-i-73owjymdk6/67685fcadad747819e8ad2444dff2cfe~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5rGf5ram6Iif:q75.awebp?policy=eyJ2bSI6MywidWlkIjoiMzI5NTY4NzI5NTY0NzQ4MyJ9&rk3s=f64ab15b&x-orig-authkey=f32326d3454f2ac7e96d3d06cdbb035152127018&x-orig-expires=1797815124&x-orig-sign=Nt2BGUm2cHdNVU5U0T9fiJGR9WA%3D" width="65%" alt="">
+  <img src="./images/08-02-00.jpg" width="65%" alt="">
 </p>
 
 CIoU 在 IoU 的基础上再减掉两项，即`CIoU = IoU − ρ²/c² − α·v`。其中 `ρ²/c²` 表示**中心距离惩罚**（两个框的中心离得越远，扣得越多），`α·v` 表示**宽高比惩罚**（两个框的宽高比差得越多，扣得越多）。这样一来，CIoU 可以为负数，不重叠时依然分得出谁更接近。
@@ -46,13 +46,13 @@ CIoU 在 IoU 的基础上再减掉两项，即`CIoU = IoU − ρ²/c² − α·v
 如图，计算交集，就是要计算2个矩形相交的边界，也就是“交集矩形”（图中的绿色部分）的4条边界，交集的左边界必须取两个左边界中较大的值，交集的右边界必须取两个右边界中较小的值，上、下边界同理。这样就可以得到了交集矩形的“左上-右下”顶点坐标了，也就很容易得到交集矩形的宽、高、面积。
 
 <p align="center">
-  <img src="https://p0-xtjj-private.juejin.cn/tos-cn-i-73owjymdk6/19ce7811dbb54fa2809cf1b159a8bf0a~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5rGf5ram6Iif:q75.awebp?policy=eyJ2bSI6MywidWlkIjoiMzI5NTY4NzI5NTY0NzQ4MyJ9&rk3s=f64ab15b&x-orig-authkey=f32326d3454f2ac7e96d3d06cdbb035152127018&x-orig-expires=1797815124&x-orig-sign=EkBNbMqfP4rlDMh60vEVN%2FO0RVk%3D" width="65%" alt="">
+  <img src="./images/08-02-01.png" width="65%" alt="">
 </p>
 
 但是有一种特殊的情况，就是矩形完全不相交。如下图：
 
 <p align="center">
-  <img src="https://p0-xtjj-private.juejin.cn/tos-cn-i-73owjymdk6/2506a280a4f6406187fe5364d868f2b4~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5rGf5ram6Iif:q75.awebp?policy=eyJ2bSI6MywidWlkIjoiMzI5NTY4NzI5NTY0NzQ4MyJ9&rk3s=f64ab15b&x-orig-authkey=f32326d3454f2ac7e96d3d06cdbb035152127018&x-orig-expires=1797815124&x-orig-sign=7n%2BMy45O355Caaqez7fU5XxadCo%3D" width="65%" alt="">
+  <img src="./images/08-02-02.png" width="65%" alt="">
 </p>
 
 我们按照刚刚的规则，左、上取大，右、下取小，然后计算所谓“交集矩形”的宽和高，会发现这个不存在的“交集矩形”的宽、高都是负数，但是他们的乘积，也就是不存在的“交集矩形”的面积居然变成了正数，好像这个矩形居然存在一样。这显然是不行的。
