@@ -6,7 +6,7 @@
 
 - [Task-Aligned Assigner 与 ProbIoU（二）](./Task-Aligned_Assigner与ProbIoU（二）.md)
 
-  ……
+  详解 TAL 对齐度量：融合分类得分与非负 CIoU（侧重定位）动态评估候选锚点，并拆解基于高级索引、张量扩展与掩码筛选的 PyTorch 实现。
 
  - [Task-Aligned Assigner 与 ProbIoU（三）](./Task-Aligned_Assigner与ProbIoU（三）.md)
 
