@@ -10,7 +10,7 @@
 
  - [Task-Aligned Assigner 与 ProbIoU（三）](./Task-Aligned_Assigner与ProbIoU（三）.md)
 
-   ……
+   解析TAL样本分配中的动态Top-k筛选与冲突裁决机制，通过几何约束、对齐度量和定位质量确定正样本及其唯一归属。
 
  - [Task-Aligned Assigner 与 ProbIoU（四）](./Task-Aligned_Assigner与ProbIoU（四）.md)
 
