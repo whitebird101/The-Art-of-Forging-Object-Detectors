@@ -14,7 +14,7 @@
 
  - [Task-Aligned Assigner 与 ProbIoU（四）](./Task-Aligned_Assigner与ProbIoU（四）.md)
 
-   ……
+   提取目标类别和边界框，给正样本加上质量差异，一次分配的完整组装以及冲突裁决的实例。
    
  - [Task-Aligned Assigner 与 ProbIoU（五）](./Task-Aligned_Assigner与ProbIoU（五）.md)
 
